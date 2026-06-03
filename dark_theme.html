@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexaLearn - Future of Education</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        flame: { 50: '#fff7ed', 100: '#ffedd5', 200: '#fed7aa', 300: '#fdba74', 400: '#fb923c', 500: '#f97316', 600: '#ea580c', 700: '#c2410c', 800: '#9a3412', 900: '#7c2d12' },
+                        dark: { 900: '#0a0a0a', 800: '#141414', 700: '#1e1e1e', 600: '#2a2a2a' }
+                    },
+                    fontFamily: {
+                        sora: ['Sora', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+  <style>
+        html, body { height: 100%; margin: 0; }
+        * { scroll-behavior: smooth; }
+        .gradient-text { background: linear-gradient(135deg, #f97316, #fb923c, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); }
+        .glass-light { background: rgba(249,115,22,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(249,115,22,0.15); }
+        .hover-lift { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .hover-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(249,115,22,0.15); }
+        .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.3; animation: float 8s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -20px) scale(1.1); } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-up { animation: fadeUp 0.8s ease forwards; }
+        .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+        .stagger-2 { animation-delay: 0.2s; opacity: 0; }
+        .stagger-3 { animation-delay: 0.3s; opacity: 0; }
+        .stagger-4 { animation-delay: 0.4s; opacity: 0; }
+        .marquee { animation: marquee 30s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .counter { font-variant-numeric: tabular-nums; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #f97316; border-radius: 4px; }
+        .nav-active { color: #f97316; }
+        .section-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(249,115,22,0.3), transparent); }
+        .chat-bubble { animation: bounceIn 0.3s ease; }
+        @keyframes bounceIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes pulse-ring { 0% { transform: scale(0.8); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+        .pulse-ring { animation: pulse-ring 1.5s ease-out infinite; }
+    </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ <script src="/_sdk/telemetry_sdk.js"></script></head>
+ <body class="h-full bg-dark-900 text-white font-sora overflow-x-hidden">
+  <div id="app-wrapper" class="w-full h-full overflow-auto"><!-- Floating Blobs -->
+   <div class="blob w-72 h-72 bg-flame-500 top-20 -left-20 fixed" style="z-index:0;"></div>
+   <div class="blob w-96 h-96 bg-flame-700 top-1/2 -right-32 fixed" style="animation-delay: 3s; z-index:0;"></div><!-- Header -->
+   <header id="header" class="fixed top-0 left-0 w-full z-50 glass">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between"><a href="#" class="flex items-center gap-2">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-flame-500 to-flame-700 flex items-center justify-center"><i data-lucide="zap" class="w-5 h-5 text-white"></i>
+      </div><span class="text-xl font-bold">Nexa<span class="text-flame-400">Learn</span></span> </a>
+     <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-300"><a href="#programs" class="hover:text-flame-400 transition">Programs</a> <a href="#courses" class="hover:text-flame-400 transition">Courses</a> <a href="#webinars" class="hover:text-flame-400 transition">Webinars</a> <a href="#team" class="hover:text-flame-400 transition">Team</a> <a href="#faq" class="hover:text-flame-400 transition">FAQ</a> <a href="#support" class="hover:text-flame-400 transition">Support</a>
+     </nav>
+     <div class="flex items-center gap-3"><a href="#support" class="hidden sm:block px-4 py-2 text-sm text-flame-400 border border-flame-500/30 rounded-full hover:bg-flame-500/10 transition">Login</a> <button class="px-5 py-2 text-sm bg-gradient-to-r from-flame-500 to-flame-600 rounded-full font-medium hover:shadow-lg hover:shadow-flame-500/25 transition">Get Started</button> <button id="mobile-menu-btn" class="lg:hidden p-2 text-gray-300"><i data-lucide="menu" class="w-6 h-6"></i></button>
+     </div>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden px-6 pb-4">
+     <nav class="flex flex-col gap-3 text-sm text-gray-300"><a href="#programs" class="py-2 hover:text-flame-400 transition">Programs</a> <a href="#courses" class="py-2 hover:text-flame-400 transition">Courses</a> <a href="#webinars" class="py-2 hover:text-flame-400 transition">Webinars</a> <a href="#team" class="py-2 hover:text-flame-400 transition">Team</a> <a href="#faq" class="py-2 hover:text-flame-400 transition">FAQ</a> <a href="#support" class="py-2 hover:text-flame-400 transition">Support</a>
+     </nav>
+    </div>
+   </header><!-- Hero Section -->
+   <section class="relative pt-32 pb-20 px-6 min-h-[90%] flex items-center">
+    <div class="max-w-7xl mx-auto w-full">
+     <div class="max-w-3xl">
+      <div class="fade-up stagger-1 inline-flex items-center gap-2 px-4 py-2 rounded-full glass-light text-flame-300 text-xs font-medium mb-6"><span class="w-2 h-2 rounded-full bg-flame-400 animate-pulse"></span> Trusted by 50,000+ learners worldwide
+      </div>
+      <h1 id="hero-title" class="fade-up stagger-2 text-4xl sm:text-5xl md:text-7xl font-extrabold leading-tight mb-6">Learn Without <span class="gradient-text">Limits.</span><br>
+       Grow Without <span class="gradient-text">Borders.</span></h1>
+      <p id="hero-subtitle" class="fade-up stagger-3 text-lg sm:text-xl text-gray-400 max-w-xl mb-10 leading-relaxed">The next-gen learning platform designed for ambitious minds. Accredited programs, world-class mentors, and a community that pushes you forward.</p>
+      <div class="fade-up stagger-4 flex flex-wrap gap-4"><button class="px-8 py-4 bg-gradient-to-r from-flame-500 to-flame-600 rounded-full font-semibold text-lg hover:shadow-2xl hover:shadow-flame-500/30 transition-all hover:scale-105"> Explore Programs <i data-lucide="arrow-right" class="inline w-5 h-5 ml-2"></i> </button> <button class="px-8 py-4 glass rounded-full font-medium text-lg hover:bg-white/5 transition"> Watch Demo <i data-lucide="play" class="inline w-5 h-5 ml-2"></i> </button>
+      </div>
+     </div><!-- Stats -->
+     <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="glass rounded-2xl p-6 text-center hover-lift">
+       <div class="text-3xl font-bold gradient-text counter">
+        50K+
+       </div>
+       <div class="text-sm text-gray-400 mt-1">
+        Active Learners
+       </div>
+      </div>
+      <div class="glass rounded-2xl p-6 text-center hover-lift">
+       <div class="text-3xl font-bold gradient-text counter">
+        200+
+       </div>
+       <div class="text-sm text-gray-400 mt-1">
+        Expert Mentors
+       </div>
+      </div>
+      <div class="glass rounded-2xl p-6 text-center hover-lift">
+       <div class="text-3xl font-bold gradient-text counter">
+        95%
+       </div>
+       <div class="text-sm text-gray-400 mt-1">
+        Placement Rate
+       </div>
+      </div>
+      <div class="glass rounded-2xl p-6 text-center hover-lift">
+       <div class="text-3xl font-bold gradient-text counter">
+        30+
+       </div>
+       <div class="text-sm text-gray-400 mt-1">
+        Partner Universities
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <div class="section-divider"></div><!-- Accreditation -->
+   <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto text-center"><span class="text-flame-400 text-sm font-mono uppercase tracking-widest">Accredited &amp; Recognized</span>
+     <h2 class="text-3xl sm:text-4xl font-bold mt-4 mb-12">Globally Recognized <span class="gradient-text">Certifications</span></h2>
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="glass rounded-2xl p-8 flex flex-col items-center gap-3 hover-lift">
+       <div class="w-16 h-16 rounded-full bg-flame-500/10 flex items-center justify-center">
+        <i data-lucide="award" class="w-8 h-8 text-flame-400"></i>
+       </div><span class="text-sm font-medium">NAAC A++</span>
+      </div>
+      <div class="glass rounded-2xl p-8 flex flex-col items-center gap-3 hover-lift">
+       <div class="w-16 h-16 rounded-full bg-flame-500/10 flex items-center justify-center">
+        <i data-lucide="shield-check" class="w-8 h-8 text-flame-400"></i>
+       </div><span class="text-sm font-medium">UGC Approved</span>
+      </div>
+      <div class="glass rounded-2xl p-8 flex flex-col items-center gap-3 hover-lift">
+       <div class="w-16 h-16 rounded-full bg-flame-500/10 flex items-center justify-center">
+        <i data-lucide="globe" class="w-8 h-8 text-flame-400"></i>
+       </div><span class="text-sm font-medium">ISO 9001:2015</span>
+      </div>
+      <div class="glass rounded-2xl p-8 flex flex-col items-center gap-3 hover-lift">
+       <div class="w-16 h-16 rounded-full bg-flame-500/10 flex items-center justify-center">
+        <i data-lucide="check-circle" class="w-8 h-8 text-flame-400"></i>
+       </div><span class="text-sm font-medium">AICTE Recognized</span>
+      </div>
+     </div>
+    </div>
+   </section>
+   <div class="section-divider"></div><!-- Programs -->
+   <section id="programs" class="py-20 px-6">
+    <div class="max-w-7xl mx-auto"><span class="text-flame-400 text-sm font-mono uppercase tracking-widest">Our Programs</span>
+     <h2 class="text-3xl sm:text-4xl font-bold mt-4 mb-4">Designed for the <span class="gradient-text">Future You</span></h2>
+     <p class="text-gray-400 max-w-xl mb-12">From undergrad to executive education — we've got something for every stage of your career.</p>
+     <div class="grid md:grid-cols-3 gap-6">
+      <div class="glass rounded-3xl p-8 hover-lift group">
+       <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-flame-500 to-orange-600 flex items-center justify-center mb-6 group-hover:scale-110 transition"><i data-lucide="code-2" class="w-7 h-7 text-white"></i>
+       </div>
+       <h3 class="text-xl font-bold mb-3">B.Tech in CS &amp; AI</h3>
+       <p class="text-gray-400 text-sm mb-4">4-year program with industry immersion, live projects, and guaranteed internships at top tech firms.</p>
+       <div class="flex items-center gap-2 text-flame-400 text-sm font-medium"><span>Learn more</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+       </div>
+      </div>
+      <div class="glass rounded-3xl p-8 hover-lift group border border-flame-500/30">
+       <div class="absolute -top-3 right-6 px-3 py-1 bg-flame-500 rounded-full text-xs font-bold">
+        Popular
+       </div>
+       <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-flame-500 to-orange-600 flex items-center justify-center mb-6 group-hover:scale-110 transition"><i data-lucide="bar-chart-3" class="w-7 h-7 text-white"></i>
+       </div>
+       <h3 class="text-xl font-bold mb-3">MBA in Digital Business</h3>
+       <p class="text-gray-400 text-sm mb-4">2-year MBA with specializations in Product, Growth, and Digital Transformation. Global case studies.</p>
+       <div class="flex items-center gap-2 text-flame-400 text-sm font-medium"><span>Learn more</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+       </div>
+      </div>
+      <div class="glass rounded-3xl p-8 hover-lift group">
+       <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-flame-500 to-orange-600 flex items-center justify-center mb-6 group-hover:scale-110 transition"><i data-lucide="palette" class="w-7 h-7 text-white"></i>
+       </div>
+       <h3 class="text-xl font-bold mb-3">M.Des in UX Design</h3>
+       <p class="text-gray-400 text-sm mb-4">Master human-centered design with portfolio-first curriculum. Collaborate with real startups.</p>
+       <div class="flex items-center gap-2 text-flame-400 text-sm font-medium"><span>Learn more</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <div class="section-divider"></div><!-- Webinars -->
+   <section id="webinars" class="py-20 px-6">
+    <div class="max-w-7xl mx-auto"><span class="text-flame-400 text-sm font-mono uppercase tracking-widest">Live &amp; Upcoming</span>
+     <h2 class="text-3xl sm:text-4xl font-bold mt-4 mb-12">Webinars &amp; <span class="gradient-text">Masterclasses</span></h2>
+     <div class="grid md:grid-cols-2 gap-6">
+      <div class="glass rounded-2xl p-6 flex gap-5 hover-lift">
+       <div class="flex-shrink-0 w-16 h-16 rounded-xl bg-flame-500/20 flex flex-col items-center justify-center"><span class="text-flame-400 font-bold text-lg">24</span> <span class="text-gray-400 text-xs">JAN</span>
+       </div>
+       <div><span class="text-xs text-flame-400 font-mono">LIVE • 7:00 PM IST</span>
+        <h4 class="font-semibold mt-1">AI in 2025: What You Need to Know</h4>
+        <p class="text-gray-400 text-sm mt-1">with Dr. Priya Sharma, AI Research Lead</p>
+       </div>
+      </div>
+      <div class="glass rounded-2xl p-6 flex gap-5 hover-lift">
+       <div class="flex-shrink-0 w-16 h-16 rounded-xl bg-flame-500/20 flex flex-col items-center justify-center"><span class="text-flame-400 font-bold text-lg">28</span> <span class="text-gray-400 text-xs">JAN</span>
+       </div>
+       <div><span class="text-xs text-flame-400 font-mono">UPCOMING</span>
+        <h4 class="font-semibold mt-1">From Zero to Product Manager</h4>
+        <p class="text-gray-400 text-sm mt-1">with Arjun Mehta, VP Product @ Swiggy</p>
+       </div>
+      </div>
+      <div class="glass rounded-2xl p-6 flex gap-5 hover-lift">
+       <div class="flex-shrink-0 w-16 h-16 rounded-xl bg-flame-500/20 flex flex-col items-center justify-center"><span class="text-flame-400 font-bold text-lg">02</span> <span class="text-gray-400 text-xs">FEB</span>
+       </div>
+       <div><span class="text-xs text-flame-400 font-mono">UPCOMING</span>
+        <h4 class="font-semibold mt-1">Design Systems That Scale</h4>
+        <p class="text-gray-400 text-sm mt-1">with Lisa Chen, Design Director @ Figma</p>
+       </div>
+      </div>
+      <div class="glass rounded-2xl p-6 flex gap-5 hover-lift">
+       <div class="flex-shrink-0 w-16 h-16 rounded-xl bg-flame-500/20 flex flex-col items-center justify-center"><span class="text-flame-400 font-bold text-lg">10</span> <span class="text-gray-400 text-xs">FEB</span>
+       </div>
+       <div><span class="text-xs text-flame-400 font-mono">UPCOMING</span>
+        <h4 class="font-semibold mt-1">Building Your Personal Brand Online</h4>
+        <p class="text-gray-400 text-sm mt-1">with Neha Kapoor, LinkedIn Top Voice</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <div class="section-divider"></div><!-- Impact -->
+   <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto text-center"><span class="text-flame-400 text-sm font-mono uppercase tracking-widest">Our Impact</span>
+     <h2 class="text-3xl sm:text-4xl font-bold mt-4 mb-12">Numbers That <span class="gradient-text">Speak Volumes</span></h2>
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div>
+       <div class="text-4xl sm:text-5xl font-extrabold gradient-text counter">
+        ₹12L
+       </div>
+       <p class="text-gray-400 mt-2 text-sm">Avg. Salary Hike</p>
+      </div>
+      <div>
+       <div class="text-4xl sm:text-5xl font-extrabold gradient-text counter">
+        500+
+       </div>
+       <p class="text-gray-400 mt-2 text-sm">Hiring Partners</p>
+      </div>
+      <div>
+       <div class="text-4xl sm:text-5xl font-extrabold gradient-text counter">
+        89%
+       </div>
+       <p class="text-gray-400 mt-2 text-sm">Career Switchers</p>
+      </div>
+      <div>
+       <div class="text-4xl sm:text-5xl font-extrabold gradient-text counter">
+        4.8★
+       </div>
+       <p class="text-gray-400 mt-2 text-sm">Avg. Rating</p>
+      </div>
+     </div>
+    </div>
+   </section>
+   <div class="section-divider"></div><!-- Featured Courses -->
+   <section id="courses" class="py-20 px-6">
+    <div class="max-w-7xl mx-auto"><span class="text-flame-400 text-sm font-mono uppercase tracking-widest">Featured Courses</span>
+     <h2 class="text-3xl sm:text-4xl font-bold mt-4 mb-12">Trending <span class="gradient-text">Right Now</span></h2>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="glass rounded-3xl overflow-hidden hover-lift group">
+       <div class="h-40 bg-gradient-to-br from-flame-600 to-orange-500 flex items-center justify-center relative overflow-hidden"><i data-lucide="brain" class="w-16 h-16 text-white/30 absolute -bottom-4 -right-4 group-hover:scale-150 transition-all duration-500"></i> <span class="text-white font-bold text-lg z-10">Machine Learning</span>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 bg-flame-500/20 text-flame-400 text-xs rounded-full">Bestseller</span> <span class="text-gray-500 text-xs">12 weeks</span>
+        </div>
+        <h4 class="font-semibold mb-2">ML &amp; Deep Learning Bootcamp</h4>
+        <p class="text-gray-400 text-sm mb-4">From linear regression to transformers. Hands-on with PyTorch.</p>
+        <div class="flex items-center justify-between"><span class="text-flame-400 font-bold">₹24,999</span> <span class="text-gray-500 text-xs flex items-center gap-1"><i data-lucide="users" class="w-3 h-3"></i> 2.4k enrolled</span>
+        </div>
+       </div>
+      </div>
+      <div class="glass rounded-3xl overflow-hidden hover-lift group">
+       <div class="h-40 bg-gradient-to-br from-amber-600 to-yellow-500 flex items-center justify-center relative overflow-hidden"><i data-lucide="figma" class="w-16 h-16 text-white/30 absolute -bottom-4 -right-4 group-hover:scale-150 transition-all duration-500"></i> <span class="text-white font-bold text-lg z-10">UI/UX Design</span>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 bg-amber-500/20 text-amber-400 text-xs rounded-full">New</span> <span class="text-gray-500 text-xs">8 weeks</span>
+        </div>
+        <h4 class="font-semibold mb-2">Product Design Masterclass</h4>
+        <p class="text-gray-400 text-sm mb-4">Design systems, prototyping, user research, and portfolio building.</p>
+        <div class="flex items-center justify-between"><span class="text-flame-400 font-bold">₹18,999</span> <span class="text-gray-500 text-xs flex items-center gap-1"><i data-lucide="users" class="w-3 h-3"></i> 1.8k enrolled</span>
+        </div>
+       </div>
+      </div>
+      <div class="glass rounded-3xl overflow-hidden hover-lift group">
+       <div class="h-40 bg-gradient-to-br from-red-600 to-flame-500 flex items-center justify-center relative overflow-hidden"><i data-lucide="trending-up" class="w-16 h-16 text-white/30 absolute -bottom-4 -right-4 group-hover:scale-150 transition-all duration-500"></i> <span class="text-white font-bold text-lg z-10">Growth Marketing</span>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 bg-red-500/20 text-red-400 text-xs rounded-full">Hot</span> <span class="text-gray-500 text-xs">6 weeks</span>
+        </div>
+        <h4 class="font-semibold mb-2">Growth Hacking &amp; Analytics</h4>
+        <p class="text-gray-400 text-sm mb-4">SEO, paid ads, funnels, A/B testing. Real campaign budgets.</p>
+        <div class="flex items-center justify-between"><span class="text-flame-400 font-bold">₹14,999</span> <span class="text-gray-500 text-xs flex items-center gap-1"><i data-lucide="users" class="w-3 h-3"></i> 3.1k enrolled</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <div class="section-divider"></div><!-- Insights -->
+   <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto"><span class="text-flame-400 text-sm font-mono uppercase tracking-widest">Insights &amp; Blog</span>
+     <h2 class="text-3xl sm:text-4xl font-bold mt-4 mb-12">Fresh <span class="gradient-text">Perspectives</span></h2>
+     <div class="grid md:grid-cols-3 gap-6">
+      <article class="glass rounded-2xl p-6 hover-lift"><span class="text-xs text-flame-400 font-mono">CAREER TIPS</span>
+       <h4 class="font-semibold mt-3 mb-2">Why Generalists Will Win in 2025</h4>
+       <p class="text-gray-400 text-sm mb-4">The era of T-shaped skills is here. Here's how to position yourself...</p><span class="text-gray-500 text-xs">5 min read • Jan 15, 2025</span>
+      </article>
+      <article class="glass rounded-2xl p-6 hover-lift"><span class="text-xs text-flame-400 font-mono">INDUSTRY</span>
+       <h4 class="font-semibold mt-3 mb-2">The Rise of AI-First Companies</h4>
+       <p class="text-gray-400 text-sm mb-4">How startups are building entirely on AI foundations and what it means...</p><span class="text-gray-500 text-xs">7 min read • Jan 12, 2025</span>
+      </article>
+      <article class="glass rounded-2xl p-6 hover-lift"><span class="text-xs text-flame-400 font-mono">STUDENT STORY</span>
+       <h4 class="font-semibold mt-3 mb-2">From Tier-3 City to Google: Ravi's Journey</h4>
+       <p class="text-gray-400 text-sm mb-4">How structured learning and mentorship changed everything for Ravi...</p><span class="text-gray-500 text-xs">4 min read • Jan 10, 2025</span>
+      </article>
+     </div>
+    </div>
+   </section>
+   <div class="section-divider"></div><!-- Why Us -->
+   <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12"><span class="text-flame-400 text-sm font-mono uppercase tracking-widest">Why NexaLearn</span>
+      <h2 class="text-3xl sm:text-4xl font-bold mt-4">What Makes Us <span class="gradient-text">Different</span></h2>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="glass rounded-2xl p-8 hover-lift">
+       <div class="w-12 h-12 rounded-xl bg-flame-500/10 flex items-center justify-center mb-4"><i data-lucide="target" class="w-6 h-6 text-flame-400"></i>
+       </div>
+       <h4 class="font-semibold mb-2">Outcome-Obsessed</h4>
+       <p class="text-gray-400 text-sm">We don't just teach — we guarantee career outcomes with our placement-first approach.</p>
+      </div>
+      <div class="glass rounded-2xl p-8 hover-lift">
+       <div class="w-12 h-12 rounded-xl bg-flame-500/10 flex items-center justify-center mb-4"><i data-lucide="users" class="w-6 h-6 text-flame-400"></i>
+       </div>
+       <h4 class="font-semibold mb-2">Cohort-Based</h4>
+       <p class="text-gray-400 text-sm">Learn with a squad. Peer accountability + collaboration = faster growth.</p>
+      </div>
+      <div class="glass rounded-2xl p-8 hover-lift">
+       <div class="w-12 h-12 rounded-xl bg-flame-500/10 flex items-center justify-center mb-4"><i data-lucide="sparkles" class="w-6 h-6 text-flame-400"></i>
+       </div>
+       <h4 class="font-semibold mb-2">AI-Powered Learning</h4>
+       <p class="text-gray-400 text-sm">Adaptive pathways, smart assessments, and personalized content for every learner.</p>
+      </div>
+      <div class="glass rounded-2xl p-8 hover-lift">
+       <div class="w-12 h-12 rounded-xl bg-flame-500/10 flex items-center justify-center mb-4"><i data-lucide="briefcase" class="w-6 h-6 text-flame-400"></i>
+       </div>
+       <h4 class="font-semibold mb-2">Industry Projects</h4>
+       <p class="text-gray-400 text-sm">Work on real problems from real companies. Build a portfolio that actually matters.</p>
+      </div>
+      <div class="glass rounded-2xl p-8 hover-lift">
+       <div class="w-12 h-12 rounded-xl bg-flame-500/10 flex items-center justify-center mb-4"><i data-lucide="heart-handshake" class="w-6 h-6 text-flame-400"></i>
+       </div>
+       <h4 class="font-semibold mb-2">1-on-1 Mentorship</h4>
+       <p class="text-gray-400 text-sm">Personal mentors from FAANG, startups, and top consultancies guide your journey.</p>
+      </div>
+      <div class="glass rounded-2xl p-8 hover-lift">
+       <div class="w-12 h-12 rounded-xl bg-flame-500/10 flex items-center justify-center mb-4"><i data-lucide="infinity" class="w-6 h-6 text-flame-400"></i>
+       </div>
+       <h4 class="font-semibold mb-2">Lifetime Access</h4>
+       <p class="text-gray-400 text-sm">All course materials, updates, and community access — forever. No expiry.</p>
+      </div>
+     </div>
+    </div>
+   </section>
+   <div class="section-divider"></div><!-- Universities -->
+   <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto text-center"><span class="text-flame-400 text-sm font-mono uppercase tracking-widest">Collaborations</span>
+     <h2 class="text-3xl sm:text-4xl font-bold mt-4 mb-12">Partner <span class="gradient-text">Universities</span></h2>
+     <div class="overflow-hidden">
+      <div class="flex gap-8 marquee">
+       <div class="flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center gap-3">
+        <i data-lucide="graduation-cap" class="w-5 h-5 text-flame-400"></i><span class="font-medium whitespace-nowrap">IIT Madras</span>
+       </div>
+       <div class="flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center gap-3">
+        <i data-lucide="graduation-cap" class="w-5 h-5 text-flame-400"></i><span class="font-medium whitespace-nowrap">Stanford Online</span>
+       </div>
+       <div class="flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center gap-3">
+        <i data-lucide="graduation-cap" class="w-5 h-5 text-flame-400"></i><span class="font-medium whitespace-nowrap">NUS Singapore</span>
+       </div>
+       <div class="flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center gap-3">
+        <i data-lucide="graduation-cap" class="w-5 h-5 text-flame-400"></i><span class="font-medium whitespace-nowrap">BITS Pilani</span>
+       </div>
+       <div class="flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center gap-3">
+        <i data-lucide="graduation-cap" class="w-5 h-5 text-flame-400"></i><span class="font-medium whitespace-nowrap">University of London</span>
+       </div>
+       <div class="flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center gap-3">
+        <i data-lucide="graduation-cap" class="w-5 h-5 text-flame-400"></i><span class="font-medium whitespace-nowrap">ISB Hyderabad</span>
+       </div>
+       <div class="flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center gap-3">
+        <i data-lucide="graduation-cap" class="w-5 h-5 text-flame-400"></i><span class="font-medium whitespace-nowrap">IIT Madras</span>
+       </div>
+       <div class="flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center gap-3">
+        <i data-lucide="graduation-cap" class="w-5 h-5 text-flame-400"></i><span class="font-medium whitespace-nowrap">Stanford Online</span>
+       </div>
+       <div class="flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center gap-3">
+        <i data-lucide="graduation-cap" class="w-5 h-5 text-flame-400"></i><span class="font-medium whitespace-nowrap">NUS Singapore</span>
+       </div>
+       <div class="flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center gap-3">
+        <i data-lucide="graduation-cap" class="w-5 h-5 text-flame-400"></i><span class="font-medium whitespace-nowrap">BITS Pilani</span>
+       </div>
+       <div class="flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center gap-3">
+        <i data-lucide="graduation-cap" class="w-5 h-5 text-flame-400"></i><span class="font-medium whitespace-nowrap">University of London</span>
+       </div>
+       <div class="flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center gap-3">
+        <i data-lucide="graduation-cap" class="w-5 h-5 text-flame-400"></i><span class="font-medium whitespace-nowrap">ISB Hyderabad</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <div class="section-divider"></div><!-- Team -->
+   <section id="team" class="py-20 px-6">
+    <div class="max-w-7xl mx-auto"><span class="text-flame-400 text-sm font-mono uppercase tracking-widest">Our People</span>
+     <h2 class="text-3xl sm:text-4xl font-bold mt-4 mb-12">Meet the <span class="gradient-text">Team</span></h2>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="glass rounded-2xl p-6 text-center hover-lift">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-flame-400 to-flame-600 flex items-center justify-center text-2xl font-bold mb-4">
+        AK
+       </div>
+       <h4 class="font-semibold">Ananya Krishnan</h4>
+       <p class="text-flame-400 text-sm">CEO &amp; Co-Founder</p>
+       <p class="text-gray-500 text-xs mt-2">Ex-McKinsey, Stanford MBA</p>
+      </div>
+      <div class="glass rounded-2xl p-6 text-center hover-lift">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-2xl font-bold mb-4">
+        RS
+       </div>
+       <h4 class="font-semibold">Rohan Sethi</h4>
+       <p class="text-flame-400 text-sm">CTO &amp; Co-Founder</p>
+       <p class="text-gray-500 text-xs mt-2">Ex-Google, IIT Delhi</p>
+      </div>
+      <div class="glass rounded-2xl p-6 text-center hover-lift">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-orange-400 to-red-600 flex items-center justify-center text-2xl font-bold mb-4">
+        MP
+       </div>
+       <h4 class="font-semibold">Maya Patel</h4>
+       <p class="text-flame-400 text-sm">Head of Curriculum</p>
+       <p class="text-gray-500 text-xs mt-2">PhD Education, Cambridge</p>
+      </div>
+      <div class="glass rounded-2xl p-6 text-center hover-lift">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-yellow-400 to-flame-600 flex items-center justify-center text-2xl font-bold mb-4">
+        VN
+       </div>
+       <h4 class="font-semibold">Vikram Nair</h4>
+       <p class="text-flame-400 text-sm">VP Partnerships</p>
+       <p class="text-gray-500 text-xs mt-2">Ex-Coursera, ISB Alumni</p>
+      </div>
+     </div>
+    </div>
+   </section>
+   <div class="section-divider"></div><!-- Founder's Note -->
+   <section class="py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+     <div class="glass rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-40 h-40 bg-flame-500/10 rounded-full blur-3xl"></div><span class="text-flame-400 text-sm font-mono uppercase tracking-widest">Founder's Note</span>
+      <blockquote id="founders-note-text" class="text-xl sm:text-2xl font-light leading-relaxed mt-6 mb-8 text-gray-200">
+       "We started NexaLearn because we believed education shouldn't be a privilege. Every ambitious mind deserves access to world-class mentors, real-world projects, and a community that lifts them up. This isn't just a platform — it's a movement."
+      </blockquote>
+      <div class="flex items-center gap-4">
+       <div class="w-12 h-12 rounded-full bg-gradient-to-br from-flame-400 to-flame-600 flex items-center justify-center font-bold">
+        AK
+       </div>
+       <div>
+        <div class="font-semibold">
+         Siddhart Tomar
+        </div>
+        <div class="text-gray-400 text-sm">
+         CEO &amp; Founder, BAOIAM
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <div class="section-divider"></div><!-- Network -->
+   <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto text-center"><span class="text-flame-400 text-sm font-mono uppercase tracking-widest">Alumni Network</span>
+     <h2 class="text-3xl sm:text-4xl font-bold mt-4 mb-6">Join a Thriving <span class="gradient-text">Community</span></h2>
+     <p class="text-gray-400 max-w-xl mx-auto mb-12">Our alumni work at the world's best companies. When you join NexaLearn, you join a lifelong network.</p>
+     <div class="flex flex-wrap justify-center gap-4"><span class="glass rounded-full px-6 py-3 text-sm font-medium">Google</span> <span class="glass rounded-full px-6 py-3 text-sm font-medium">Microsoft</span> <span class="glass rounded-full px-6 py-3 text-sm font-medium">Amazon</span> <span class="glass rounded-full px-6 py-3 text-sm font-medium">Flipkart</span> <span class="glass rounded-full px-6 py-3 text-sm font-medium">Razorpay</span> <span class="glass rounded-full px-6 py-3 text-sm font-medium">Swiggy</span> <span class="glass rounded-full px-6 py-3 text-sm font-medium">CRED</span> <span class="glass rounded-full px-6 py-3 text-sm font-medium">Meta</span> <span class="glass rounded-full px-6 py-3 text-sm font-medium">Deloitte</span> <span class="glass rounded-full px-6 py-3 text-sm font-medium">McKinsey</span> <span class="glass rounded-full px-6 py-3 text-sm font-medium">Zerodha</span> <span class="glass rounded-full px-6 py-3 text-sm font-medium">PhonePe</span>
+     </div>
+    </div>
+   </section>
+   <div class="section-divider"></div><!-- Testimonials -->
+   <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto"><span class="text-flame-400 text-sm font-mono uppercase tracking-widest">Testimonials</span>
+     <h2 class="text-3xl sm:text-4xl font-bold mt-4 mb-12">What Learners <span class="gradient-text">Say</span></h2>
+     <div class="grid md:grid-cols-3 gap-6">
+      <div class="glass rounded-2xl p-8 hover-lift">
+       <div class="flex text-flame-400 mb-4">
+        ★★★★★
+       </div>
+       <p class="text-gray-300 text-sm mb-6">"The mentorship alone was worth it. My mentor helped me crack my dream role at Google in 4 months."</p>
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-flame-500/20 flex items-center justify-center text-sm font-bold text-flame-400">
+         SK
+        </div>
+        <div>
+         <div class="font-medium text-sm">
+          Sanya Kapoor
+         </div>
+         <div class="text-gray-500 text-xs">
+          SDE @ Google
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="glass rounded-2xl p-8 hover-lift">
+       <div class="flex text-flame-400 mb-4">
+        ★★★★★
+       </div>
+       <p class="text-gray-300 text-sm mb-6">"Went from a marketing executive to a Product Manager. The cohort experience was incredible."</p>
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-flame-500/20 flex items-center justify-center text-sm font-bold text-flame-400">
+         AD
+        </div>
+        <div>
+         <div class="font-medium text-sm">
+          Aditya Deshmukh
+         </div>
+         <div class="text-gray-500 text-xs">
+          PM @ Razorpay
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="glass rounded-2xl p-8 hover-lift">
+       <div class="flex text-flame-400 mb-4">
+        ★★★★★
+       </div>
+       <p class="text-gray-300 text-sm mb-6">"Best investment I've made. The community keeps me accountable even after graduation."</p>
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-flame-500/20 flex items-center justify-center text-sm font-bold text-flame-400">
+         PR
+        </div>
+        <div>
+         <div class="font-medium text-sm">
+          Priya Rao
+         </div>
+         <div class="text-gray-500 text-xs">
+          UX Lead @ CRED
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <div class="section-divider"></div><!-- FAQ -->
+   <section id="faq" class="py-20 px-6">
+    <div class="max-w-3xl mx-auto"><span class="text-flame-400 text-sm font-mono uppercase tracking-widest">FAQ</span>
+     <h2 class="text-3xl sm:text-4xl font-bold mt-4 mb-12">Got <span class="gradient-text">Questions?</span></h2>
+     <div class="space-y-4" id="faq-container">
+      <div class="faq-item glass rounded-2xl overflow-hidden"><button class="faq-btn w-full flex items-center justify-between p-6 text-left font-medium" onclick="toggleFaq(this)"> <span>Are the degrees recognized by employers?</span> <i data-lucide="chevron-down" class="w-5 h-5 text-flame-400 transition-transform"></i> </button>
+       <div class="faq-content hidden px-6 pb-6 text-gray-400 text-sm">
+        Yes! All our degree programs are UGC-approved and NAAC accredited. Our hiring partners specifically recruit from NexaLearn cohorts.
+       </div>
+      </div>
+      <div class="faq-item glass rounded-2xl overflow-hidden"><button class="faq-btn w-full flex items-center justify-between p-6 text-left font-medium" onclick="toggleFaq(this)"> <span>Can I learn while working full-time?</span> <i data-lucide="chevron-down" class="w-5 h-5 text-flame-400 transition-transform"></i> </button>
+       <div class="faq-content hidden px-6 pb-6 text-gray-400 text-sm">
+        Absolutely. Our programs are designed for working professionals with flexible schedules, weekend live sessions, and recorded content.
+       </div>
+      </div>
+      <div class="faq-item glass rounded-2xl overflow-hidden"><button class="faq-btn w-full flex items-center justify-between p-6 text-left font-medium" onclick="toggleFaq(this)"> <span>What if I'm not satisfied with the program?</span> <i data-lucide="chevron-down" class="w-5 h-5 text-flame-400 transition-transform"></i> </button>
+       <div class="faq-content hidden px-6 pb-6 text-gray-400 text-sm">
+        We offer a 14-day no-questions-asked refund policy. If you're not happy, we'll refund you completely.
+       </div>
+      </div>
+      <div class="faq-item glass rounded-2xl overflow-hidden"><button class="faq-btn w-full flex items-center justify-between p-6 text-left font-medium" onclick="toggleFaq(this)"> <span>Do you offer EMI or financial aid?</span> <i data-lucide="chevron-down" class="w-5 h-5 text-flame-400 transition-transform"></i> </button>
+       <div class="faq-content hidden px-6 pb-6 text-gray-400 text-sm">
+        Yes! We partner with multiple lenders for 0% EMI options. We also offer merit-based scholarships covering up to 50% of fees.
+       </div>
+      </div>
+      <div class="faq-item glass rounded-2xl overflow-hidden"><button class="faq-btn w-full flex items-center justify-between p-6 text-left font-medium" onclick="toggleFaq(this)"> <span>How does placement support work?</span> <i data-lucide="chevron-down" class="w-5 h-5 text-flame-400 transition-transform"></i> </button>
+       <div class="faq-content hidden px-6 pb-6 text-gray-400 text-sm">
+        Dedicated placement cell, resume reviews, mock interviews, and direct referrals to 500+ hiring partners until you land your dream role.
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <div class="section-divider"></div><!-- Support / Login -->
+   <section id="support" class="py-20 px-6">
+    <div class="max-w-5xl mx-auto"><span class="text-flame-400 text-sm font-mono uppercase tracking-widest">Support &amp; Access</span>
+     <h2 class="text-3xl sm:text-4xl font-bold mt-4 mb-12">We're Here to <span class="gradient-text">Help</span></h2>
+     <div class="grid md:grid-cols-2 gap-8"><!-- Login Card -->
+      <div class="glass rounded-3xl p-8">
+       <h3 class="text-xl font-bold mb-6 flex items-center gap-2"><i data-lucide="log-in" class="w-5 h-5 text-flame-400"></i> Student Login</h3>
+       <form id="login-form" class="space-y-4">
+        <div><label for="email" class="text-sm text-gray-400 mb-1 block">Email Address</label> <input type="email" id="email" placeholder="you@example.com" class="w-full px-4 py-3 bg-dark-700 border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:border-flame-500 focus:outline-none transition">
+        </div>
+        <div><label for="student-id" class="text-sm text-gray-400 mb-1 block">Student ID</label> <input type="text" id="student-id" placeholder="NXL-XXXXXX" class="w-full px-4 py-3 bg-dark-700 border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:border-flame-500 focus:outline-none transition">
+        </div><button type="submit" class="w-full py-3 bg-gradient-to-r from-flame-500 to-flame-600 rounded-xl font-semibold hover:shadow-lg hover:shadow-flame-500/25 transition">Access Dashboard</button>
+        <p class="text-center text-gray-500 text-xs">Forgot your ID? <a href="#" class="text-flame-400 hover:underline">Reset here</a></p>
+       </form>
+       <div id="login-msg" class="hidden mt-4 p-3 rounded-xl bg-flame-500/10 text-flame-300 text-sm text-center"></div>
+      </div><!-- Support Card -->
+      <div class="glass rounded-3xl p-8">
+       <h3 class="text-xl font-bold mb-6 flex items-center gap-2"><i data-lucide="headphones" class="w-5 h-5 text-flame-400"></i> Get Support</h3>
+       <div class="space-y-4"><a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl bg-green-500/10 border border-green-500/20 hover:bg-green-500/20 transition">
+         <div class="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center"><i data-lucide="message-circle" class="w-5 h-5 text-green-400"></i>
+         </div>
+         <div>
+          <div class="font-medium text-sm">
+           WhatsApp Support
+          </div>
+          <div class="text-gray-400 text-xs">
+           Typically replies in 5 mins
+          </div>
+         </div></a> <a href="mailto:support@nexalearn.com" class="flex items-center gap-4 p-4 rounded-xl bg-flame-500/10 border border-flame-500/20 hover:bg-flame-500/20 transition">
+         <div class="w-10 h-10 rounded-full bg-flame-500/20 flex items-center justify-center"><i data-lucide="mail" class="w-5 h-5 text-flame-400"></i>
+         </div>
+         <div>
+          <div class="font-medium text-sm">
+           Email Us
+          </div>
+          <div class="text-gray-400 text-xs">
+           support@nexalearn.com
+          </div>
+         </div></a> <a href="tel:+919876543210" class="flex items-center gap-4 p-4 rounded-xl bg-blue-500/10 border border-blue-500/20 hover:bg-blue-500/20 transition">
+         <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center"><i data-lucide="phone" class="w-5 h-5 text-blue-400"></i>
+         </div>
+         <div>
+          <div class="font-medium text-sm">
+           Call Us
+          </div>
+          <div class="text-gray-400 text-xs">
+           Mon-Sat, 9AM - 8PM IST
+          </div>
+         </div></a>
+        <div class="flex items-center gap-4 p-4 rounded-xl bg-purple-500/10 border border-purple-500/20">
+         <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><i data-lucide="book-open" class="w-5 h-5 text-purple-400"></i>
+         </div>
+         <div>
+          <div class="font-medium text-sm">
+           Help Center
+          </div>
+          <div class="text-gray-400 text-xs">
+           Browse 200+ articles
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <div class="section-divider"></div><!-- Footer -->
+   <footer class="py-16 px-6 border-t border-white/5">
+    <div class="max-w-7xl mx-auto">
+     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      <div>
+       <div class="flex items-center gap-2 mb-4">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-flame-500 to-flame-700 flex items-center justify-center"><i data-lucide="zap" class="w-4 h-4 text-white"></i>
+        </div><span class="text-lg font-bold">NexaLearn</span>
+       </div>
+       <p class="text-gray-400 text-sm leading-relaxed">Empowering the next generation of leaders, builders, and creators through world-class education.</p>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4 text-sm">Programs</h4>
+       <ul class="space-y-2 text-gray-400 text-sm">
+        <li><a href="#" class="hover:text-flame-400 transition">B.Tech CS &amp; AI</a></li>
+        <li><a href="#" class="hover:text-flame-400 transition">MBA Digital Business</a></li>
+        <li><a href="#" class="hover:text-flame-400 transition">M.Des UX Design</a></li>
+        <li><a href="#" class="hover:text-flame-400 transition">Executive Programs</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4 text-sm">Company</h4>
+       <ul class="space-y-2 text-gray-400 text-sm">
+        <li><a href="#" class="hover:text-flame-400 transition">About Us</a></li>
+        <li><a href="#" class="hover:text-flame-400 transition">Careers</a></li>
+        <li><a href="#" class="hover:text-flame-400 transition">Blog</a></li>
+        <li><a href="#" class="hover:text-flame-400 transition">Press Kit</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4 text-sm">Legal</h4>
+       <ul class="space-y-2 text-gray-400 text-sm">
+        <li><a href="#" class="hover:text-flame-400 transition">Privacy Policy</a></li>
+        <li><a href="#" class="hover:text-flame-400 transition">Terms of Service</a></li>
+        <li><a href="#" class="hover:text-flame-400 transition">Refund Policy</a></li>
+        <li><a href="#" class="hover:text-flame-400 transition">Cookie Policy</a></li>
+       </ul>
+      </div>
+     </div>
+     <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-gray-500 text-sm">© 2025 NexaLearn. All rights reserved.</p>
+      <div class="flex items-center gap-4"><a href="#" class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-flame-500/20 transition"><i data-lucide="twitter" class="w-4 h-4 text-gray-400"></i></a> <a href="#" class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-flame-500/20 transition"><i data-lucide="linkedin" class="w-4 h-4 text-gray-400"></i></a> <a href="#" class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-flame-500/20 transition"><i data-lucide="instagram" class="w-4 h-4 text-gray-400"></i></a> <a href="#" class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-flame-500/20 transition"><i data-lucide="youtube" class="w-4 h-4 text-gray-400"></i></a>
+      </div>
+     </div>
+    </div>
+   </footer><!-- WhatsApp Floating Button -->
+   <div id="whatsapp-widget" class="fixed bottom-6 right-6 z-50">
+    <div id="chat-popup" class="hidden absolute bottom-20 right-0 w-80 glass rounded-2xl overflow-hidden shadow-2xl">
+     <div class="bg-green-600 p-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+        <i data-lucide="message-circle" class="w-5 h-5 text-white"></i>
+       </div>
+       <div>
+        <div class="font-semibold text-sm text-white">
+         NexaLearn Support
+        </div>
+        <div class="text-green-200 text-xs">
+         Typically replies instantly
+        </div>
+       </div>
+      </div><button onclick="toggleChat()" class="text-white/70 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+     </div>
+     <div class="p-4 bg-dark-800 min-h-[200px]">
+      <div class="chat-bubble bg-dark-600 rounded-2xl rounded-tl-sm p-3 max-w-[80%] mb-3">
+       <p class="text-sm text-gray-200">Hey there! 👋 How can we help you today?</p><span class="text-xs text-gray-500 mt-1 block">Just now</span>
+      </div>
+      <div class="chat-bubble bg-dark-600 rounded-2xl rounded-tl-sm p-3 max-w-[80%]">
+       <p class="text-sm text-gray-200">Ask us about programs, admissions, fees, or anything else!</p><span class="text-xs text-gray-500 mt-1 block">Just now</span>
+      </div>
+     </div>
+     <div class="p-4 border-t border-white/5"><a href="https://wa.me/919876543210?text=Hi!%20I%20have%20a%20question%20about%20NexaLearn" target="_blank" rel="noopener noreferrer" class="block w-full py-3 bg-green-600 rounded-xl text-center font-medium text-sm hover:bg-green-700 transition"> Continue on WhatsApp <i data-lucide="external-link" class="inline w-4 h-4 ml-1"></i> </a>
+     </div>
+    </div><button onclick="toggleChat()" class="relative w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg shadow-green-500/30 hover:scale-110 transition-transform">
+     <div class="absolute inset-0 rounded-full bg-green-500 pulse-ring"></div><i data-lucide="message-circle" class="w-6 h-6 text-white relative z-10"></i> </button>
+   </div>
+  </div><!-- end app-wrapper -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // FAQ toggle
+    function toggleFaq(btn) {
+        const content = btn.nextElementSibling;
+        const icon = btn.querySelector('i');
+        const isOpen = !content.classList.contains('hidden');
+        // Close all
+        document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+        document.querySelectorAll('.faq-btn i').forEach(i => i.style.transform = 'rotate(0deg)');
+        if (!isOpen) {
+            content.classList.remove('hidden');
+            icon.style.transform = 'rotate(180deg)';
+        }
+    }
+
+    // Chat toggle
+    function toggleChat() {
+        document.getElementById('chat-popup').classList.toggle('hidden');
+    }
+
+    // Login form
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const msg = document.getElementById('login-msg');
+        msg.classList.remove('hidden');
+        msg.textContent = '🎉 Demo mode — dashboard access coming soon!';
+    });
+
+    // Element SDK
+    const defaultConfig = {
+        hero_title: 'Learn Without Limits. Grow Without Borders.',
+        hero_subtitle: 'The next-gen learning platform designed for ambitious minds. Accredited programs, world-class mentors, and a community that pushes you forward.',
+        founders_note: '"We started NexaLearn because we believed education shouldn\'t be a privilege. Every ambitious mind deserves access to world-class mentors, real-world projects, and a community that lifts them up. This isn\'t just a platform — it\'s a movement."',
+        background_color: '#0a0a0a',
+        surface_color: '#1e1e1e',
+        text_color: '#ffffff',
+        primary_action_color: '#f97316',
+        secondary_action_color: '#fb923c',
+        font_family: 'Sora',
+        font_size: 16
+    };
+
+    if (window.elementSdk) {
+        window.elementSdk.init({
+            defaultConfig,
+            onConfigChange: async (config) => {
+                const title = config.hero_title || defaultConfig.hero_title;
+                const subtitle = config.hero_subtitle || defaultConfig.hero_subtitle;
+                const note = config.founders_note || defaultConfig.founders_note;
+                const bg = config.background_color || defaultConfig.background_color;
+                const surface = config.surface_color || defaultConfig.surface_color;
+                const text = config.text_color || defaultConfig.text_color;
+                const primary = config.primary_action_color || defaultConfig.primary_action_color;
+                const secondary = config.secondary_action_color || defaultConfig.secondary_action_color;
+                const font = config.font_family || defaultConfig.font_family;
+                const size = config.font_size || defaultConfig.font_size;
+
+                document.getElementById('hero-title').innerHTML = title.replace(/Limits/g, '<span class="gradient-text">Limits.</span>').replace(/Borders/g, '<span class="gradient-text">Borders.</span>');
+                document.getElementById('hero-subtitle').textContent = subtitle;
+                document.getElementById('founders-note-text').textContent = note;
+
+                document.body.style.backgroundColor = bg;
+                document.body.style.color = text;
+                document.body.style.fontFamily = `${font}, sans-serif`;
+                document.body.style.fontSize = `${size}px`;
+            },
+            mapToCapabilities: (config) => ({
+                recolorables: [
+                    { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+                    { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+                    { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+                    { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+                    { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+                ],
+                borderables: [],
+                fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+                fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+            }),
+            mapToEditPanelValues: (config) => new Map([
+                ['hero_title', config.hero_title || defaultConfig.hero_title],
+                ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+                ['founders_note', config.founders_note || defaultConfig.founders_note]
+            ])
+        });
+    }
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0605ccd29a146fb',t:'MTc4MDUwNzE2Mw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
